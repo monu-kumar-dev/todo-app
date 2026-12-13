@@ -29,7 +29,17 @@ const addTask = () => {
 
   const task = createTask(inputValue);
   taskList.appendChild(task);
+
+  const deleteButton = task.querySelector("button");
+
+  deleteButton.addEventListener("click", () => {
+    deleteTask(task);
+  });
+
   input.value = "";
+};
+const deleteTask = (createDiv) => {
+  createDiv.remove();
 };
 
 addButton.addEventListener("click", addTask);
