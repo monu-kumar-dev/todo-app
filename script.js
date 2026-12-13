@@ -12,6 +12,10 @@ const createTask = (inputValue) => {
   const createSpan = document.createElement("span");
   createSpan.innerText = inputValue;
 
+  createInput.addEventListener("change", () => {
+    completeTask(createInput, createSpan);
+  });
+
   const createButton = document.createElement("button");
   createButton.innerText = "Delete";
 
@@ -38,8 +42,17 @@ const addTask = () => {
 
   input.value = "";
 };
+
 const deleteTask = (createDiv) => {
   createDiv.remove();
+};
+
+const completeTask = (createInput, createSpan) => {
+  if (createInput.checked) {
+    createSpan.style.textDecoration = "line-through";
+  } else {
+    createSpan.style.textDecoration = "none";
+  }
 };
 
 addButton.addEventListener("click", addTask);
