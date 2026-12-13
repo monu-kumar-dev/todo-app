@@ -19,3 +19,17 @@ const createTask = (inputValue) => {
 
   return createDiv;
 };
+
+const addTask = () => {
+  const inputValue = input.value.trim();
+
+  if (inputValue === "") {
+    return;
+  }
+
+  const task = createTask(inputValue);
+  taskList.appendChild(task);
+  input.value = "";
+};
+
+addButton.addEventListener("click", addTask);
